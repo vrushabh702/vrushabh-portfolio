@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import React, { FC, JSX } from "react";
-import { FaTv, FaBriefcase } from "react-icons/fa";
+import React, { FC, JSX } from "react"
+import { FaTv, FaBriefcase } from "react-icons/fa"
 
 interface ServiceItem {
-  title: string;
-  description: string;
-  icon: JSX.Element;
+  title: string
+  description: string
+  icon: JSX.Element
 }
 
 const services: ServiceItem[] = [
@@ -22,7 +22,7 @@ const services: ServiceItem[] = [
       "Hire to outsource your digital marketing efforts, instead of handling in-house can provide your business.",
     icon: <FaBriefcase className="text-white w-5 h-5" />,
   },
-];
+]
 
 const ServiceSection: React.FC = () => {
   return (
@@ -37,17 +37,17 @@ const ServiceSection: React.FC = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-white border border-[#F3D1BF] p-10 gap-4   text-left flex flex-col justify-between"
+              className=" border border-[#F3D1BF] p-10 gap-4   text-left flex flex-col justify-between"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-[#EF6D58] rounded-full flex items-center justify-center shadow-md">
+                <div className="w-20 h-20 bg-[#EF6D58] rounded-full flex items-center justify-center shadow-md">
                   {service.icon}
                 </div>
                 <h4 className="h4">{service.title}</h4>
               </div>
               <p className="text-small mb-6">{service.description}</p>
               <div className="flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 bg-white shadow-md rounded-full flex items-center justify-center text-[#EF6D58] text-xl">
+                <div className="w-12 h-12 bg-white shadow-md rounded-full flex items-center justify-center text-[#EF6D58] text-xl">
                   +
                 </div>
                 <span className="text text-sm font-semibold">Learn More</span>
@@ -64,7 +64,7 @@ const ServiceSection: React.FC = () => {
         </p>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default ServiceSection;
+export default ServiceSection
