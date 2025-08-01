@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer base {
+  body {
+    font-family: "Epilogue", sans-serif;
+    @apply bg-white text-[#391400];
+  }
 }
 
-@theme inline {
+/* :root {
+  --background: #ffffff;
+  --foreground: #171717;
+} */
+
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+} */
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
-body {
+/* body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+/* === LIGHT THEME === */
+@layer components {
+  .theme-light .h1 {
+    @apply text-6xl font-extrabold text-[#391400] leading-[80px] tracking-[-2px];
+  }
+  .theme-light .h2 {
+    @apply text-5xl font-extrabold text-[#391400] leading-[64px] tracking-[-1px];
+  }
+  .theme-light .h3 {
+    @apply text-4xl font-extrabold text-[#391400] leading-[48px];
+  }
+  .theme-light .h4 {
+    @apply text-2xl font-bold text-[#391400] leading-[32px];
+  }
+  .theme-light .h5 {
+    @apply text-sm font-normal text-[#EF6D58] leading-[32px] tracking-[3px] uppercase;
+  }
+  .theme-light .label {
+    @apply text-xs font-bold text-[#391400] uppercase leading-[12px];
+  }
+  .theme-light .text-big {
+    @apply text-xl font-normal text-[#391400] leading-[32px];
+  }
+  .theme-light .text {
+    @apply text-base font-normal text-[#391400] leading-[32px];
+  }
+  .theme-light .text-gray {
+    @apply text-base font-normal text-[rgba(57,20,0,0.64)] leading-[32px];
+  }
+  .theme-light .text-small {
+    @apply text-sm font-normal text-[rgba(57,20,0,0.64)] leading-[24px];
+  }
+  .theme-light .input-field,
+  .theme-light .dropdown {
+    @apply border border-[#F3D1BF] rounded-lg p-2 text-[#391400] bg-white;
+  }
+  .theme-light .input-field::placeholder,
+  .theme-light .dropdown::placeholder {
+    @apply text-[rgba(57,20,0,0.64)] text-base leading-[32px];
+  }
+  .theme-light .button-primary {
+    @apply bg-[#EF6D58] text-white font-black text-sm uppercase py-2 px-6 rounded-lg;
+  }
+  .theme-light .button-secondary {
+    @apply bg-white text-[#391400] font-black text-sm uppercase py-2 px-6 rounded-lg shadow-[0_3px_9px_rgba(57,20,0,0.08)];
+  }
+}
+
+/* === DARK THEME === */
+@layer components {
+  .theme-dark {
+    @apply bg-[#333333] text-white;
+  }
+
+  .theme-dark .h1 {
+    @apply text-6xl font-extrabold text-white leading-[80px] tracking-[-2px];
+  }
+  .theme-dark .h2 {
+    @apply text-5xl font-extrabold text-white leading-[64px] tracking-[-1px];
+  }
+  .theme-dark .h3 {
+    @apply text-4xl font-extrabold text-white leading-[48px];
+  }
+  .theme-dark .h4 {
+    @apply text-2xl font-bold text-white leading-[32px];
+  }
+  .theme-dark .h5 {
+    @apply text-sm font-normal text-[#EF6D58] leading-[32px] tracking-[3px] uppercase;
+  }
+  .theme-dark .label {
+    @apply text-xs font-bold text-white uppercase leading-[12px];
+  }
+  .theme-dark .text-big {
+    @apply text-xl font-normal text-white leading-[32px];
+  }
+  .theme-dark .text {
+    @apply text-base font-normal text-white leading-[32px];
+  }
+  .theme-dark .text-gray {
+    @apply text-base font-normal text-[rgba(255,255,255,0.64)] leading-[32px];
+  }
+  .theme-dark .text-small {
+    @apply text-sm font-normal text-[rgba(255,255,255,0.64)] leading-[24px];
+  }
+  .theme-dark .input-field,
+  .theme-dark .dropdown {
+    @apply bg-white rounded-lg p-2 text-[#391400];
+  }
+  .theme-dark .input-field::placeholder,
+  .theme-dark .dropdown::placeholder {
+    @apply text-[rgba(57,20,0,0.64)] text-base leading-[32px];
+  }
+  .theme-dark .button-primary {
+    @apply bg-[#B550F8] text-white font-black text-sm uppercase py-2 px-6 rounded-lg;
+  }
+  .theme-dark .button-secondary {
+    @apply bg-transparent text-white font-black text-sm uppercase py-2 px-6 rounded-lg border border-[rgba(255,255,255,0.3)];
+  }
 }
